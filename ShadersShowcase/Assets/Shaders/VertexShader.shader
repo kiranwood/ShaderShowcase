@@ -3,6 +3,7 @@ Shader "Unlit/VertexShader"
     Properties
     {
         _MainTex ("Texture", 2D) = "white" {}
+        _Color ("Color", Color) = (1, 1, 1, 1)
         _WaveFrequency ("Wave Frequency", Range(0.01, 10.0)) = 1.0
         _WaveSpeed ("Wave Speed", Range(0.01, 30.0)) = 10.0
         _WaveLength ("Wave Length", Range(0.01, 5)) = 0.3
@@ -44,6 +45,7 @@ Shader "Unlit/VertexShader"
             float _WaveLength;
             bool _DistanceWaveFrequency;
             bool _DistanceWaveLength;
+            float4 _Color;
 
             v2f vert (appdata v)
             {
@@ -82,10 +84,7 @@ Shader "Unlit/VertexShader"
 
             fixed4 frag (v2f i) : SV_Target
             {
-                // sample the texture
-                fixed4 col = tex2D(_MainTex, i.uv);
-                // apply fog
-                UNITY_APPLY_FOG(i.fogCoord, col);
+                fixed4 col = _Color;
                 return col;
             }
             ENDCG

@@ -33,7 +33,7 @@ Material:
     m_Floats:
     - _LineSpace: 2
     - _LineWidth: 6.4
-    - _VignetteSize: 2
+    - _VignetteSize: 3
     m_Colors: []
   m_BuildTextureStacks: []
   m_AllowLocking: 1

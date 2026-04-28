@@ -37,6 +37,7 @@ Shader "Unlit/FragmentShader"
                 UNITY_FOG_COORDS(1)
                 float4 vertex : SV_POSITION;
                 float4 worldPos : TEXCOORD1;
+                float4 screenPos : TEXCOORD2;
             };
 
             sampler2D _MainTex;
@@ -53,6 +54,7 @@ Shader "Unlit/FragmentShader"
                 o.uv = TRANSFORM_TEX(v.uv, _MainTex);
 
                 o.worldPos = mul(unity_ObjectToWorld, o.vertex); // World position of vertex
+                o.screenPos = ComputeScreenPos(o.vertex);
                 UNITY_TRANSFER_FOG(o,o.vertex);
                 return o;
             }
@@ -60,7 +62,7 @@ Shader "Unlit/FragmentShader"
             fixed4 frag (v2f i) : SV_Target
             {
                 float direction;
-                float2 wCoord = (i.worldPos.xy / i.worldPos.w );
+                float2 wCoord = (i.screenPos.xy / i.screenPos.w );
                 fixed4 color;
 
                 if (_Horizontal)
@@ -76,7 +78,7 @@ Shader "Unlit/FragmentShader"
                 if ( fmod(_LineWidth * direction, _LineSpace ) < 1 && fmod(_LineWidth * direction, _LineSpace ) > -1 )
                 {
                     // Adds vignette to lines
-                    float vig = clamp( _VignetteSize * length(wCoord - 0.1), 0.0, 1.0);
+                    float vig = clamp( _VignetteSize * length(wCoord - 0.5), 0.0, 1.0);
                     color = lerp (fixed4 (wCoord, 0.0, 1.0), fixed4 (0.0, 0.0, 0.0, -1.0), vig);
                 }
                 else // Alpha clipping

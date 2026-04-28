@@ -38,9 +38,9 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _MaxDistance: 10
+    - _MaxDistance: 5.2
     - _MinDistance: 0
-    - _MinOpacity: 0.17
+    - _MinOpacity: 0.4
     - _QueueControl: 0
     - _QueueOffset: 0
     m_Colors: []

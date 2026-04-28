@@ -22,8 +22,8 @@ Material:
   m_PrefabAsset: {fileID: 0}
   m_Name: Shader Graphs_EnvironmentShader
   m_Shader: {fileID: -6465566751694194690, guid: 09cef315f7f693844b63305478938b19, type: 3}
-  m_Parent: {fileID: 0}
-  m_ModifiedSerializedProperties: 0
+  m_Parent: {fileID: -876546973899608171, guid: 09cef315f7f693844b63305478938b19, type: 3}
+  m_ModifiedSerializedProperties: 2
   m_ValidKeywords: []
   m_InvalidKeywords: []
   m_LightmapFlags: 2
@@ -36,23 +36,14 @@ Material:
   m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
-    m_TexEnvs:
-    - unity_Lightmaps:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - unity_LightmapsInd:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - unity_ShadowMasks:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    m_Ints: []
+    m_TexEnvs: []
+    m_Ints:
+    - _Horizontal: 0
     m_Floats:
+    - _LineWidth: 15
     - _QueueControl: 0
-    - _QueueOffset: 0
+    - _VignetteSize: 2
+    - _WaveStrength: 0.04
     m_Colors: []
   m_BuildTextureStacks: []
   m_AllowLocking: 1

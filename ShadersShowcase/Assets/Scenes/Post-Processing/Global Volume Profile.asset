@@ -21,7 +21,7 @@ MonoBehaviour:
     m_Value: {x: 0, y: 0}
   intensity:
     m_OverrideState: 1
-    m_Value: 0.258
+    m_Value: 0.42
   smoothness:
     m_OverrideState: 1
     m_Value: 0.725
@@ -60,6 +60,9 @@ MonoBehaviour:
     m_OverrideState: 1
     m_Value: {r: 0.7704402, g: 1, b: 0.84821844, a: 1}
   highQualityFiltering:
+    m_OverrideState: 0
+    m_Value: 0
+  filter:
     m_OverrideState: 0
     m_Value: 0
   downscale:
