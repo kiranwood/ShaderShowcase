@@ -1,6 +1,5 @@
 # Shaders Showcase
 
-**PG29 Rendering and Shaders**
 
 ## About the Project
 
